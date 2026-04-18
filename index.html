@@ -1,0 +1,271 @@
+Index.html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ZCMF 展丞姐人格测试</title>
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  body {
+    margin: 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #f0fdf4, #fef2f8);
+  }
+  .box {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .page {
+    background: white;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 6px 24px rgba(180, 240, 200, 0.2);
+    margin-bottom: 20px;
+  }
+  .title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #16a34a;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .sub {
+    text-align: center;
+    color: #777;
+    margin-bottom: 20px;
+  }
+  .zcmf-desc {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .zitem {
+    background: linear-gradient(135deg, #dcfce7, #fce7f3);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+  }
+  .zitem strong {
+    color: #15803d;
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(90deg, #22c55e, #e472a0);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .progress {
+    height: 6px;
+    background: #eee;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .bar {
+    height: 100%;
+    background: #22c55e;
+    width: 0%;
+  }
+  .qtext {
+    font-size: 18px;
+    margin-bottom: 16px;
+    color: #333;
+  }
+  .opt {
+    padding: 12px 14px;
+    background: #f9fafb;
+    border: 1px solid #dcfce7;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+  .opt:hover {
+    background: #f0fdf4;
+    border-color: #22c55e;
+  }
+  .result-icon {
+    text-align: center;
+    font-size: 60px;
+    margin: 10px 0;
+  }
+  .result-type {
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: #16a34a;
+    margin-bottom: 8px;
+  }
+  .result-code {
+    text-align: center;
+    font-size: 18px;
+    color: #e472a0;
+    margin-bottom: 16px;
+  }
+  .result-desc {
+    background: #f8fafc;
+    padding: 16px;
+    border-radius: 12px;
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 20px;
+  }
+  .mean {
+    background: linear-gradient(135deg, #f0fdf4, #fef2f8);
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    color: #333;
+  }
+  .hide {
+    display: none;
+  }
+</style>
+</head>
+
+<body>
+<div class="box">
+  <div id="page1" class="page">
+    <div class="title">Z C M F</div>
+    <div class="sub">20题 · 展丞版</div>
+    <div class="zcmf-desc">
+      <div class="zitem"><strong>Z = 展</strong><br>正统名分，理智长情</div>
+      <div class="zitem"><strong>C = 丞</strong><br>温柔脑补，粉红泡泡</div>
+      <div class="zitem"><strong>M = 名</strong><br>显微镜，细节糖点</div>
+      <div class="zitem"><strong>F = 分</strong><br>激情尖叫，活力炸弹</div>
+    </div>
+    <button class="btn" onclick="start()">开始测试</button>
+  </div>
+
+  <div id="page2" class="page hide">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div id="qtext" class="qtext"></div>
+    <div id="opts"></div>
+  </div>
+
+  <div id="page3" class="page hide">
+    <div class="result-icon" id="ricon">🐰🦊</div>
+    <div class="result-type" id="rtype"></div>
+    <div class="result-code" id="rcode"></div>
+    <div class="result-desc" id="rdesc"></div>
+    <div class="mean">
+      <strong>📌 ZCMF 含义</strong><br>
+      Z 正统名分｜C 温柔脑补｜M 细节侦探｜F 激情尖叫
+    </div>
+    <button class="btn" onclick="restart()">重新测试</button>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    { q: "看到老爸妈咪穿同款，你会？", o: ["放大细节，找糖点", "立马存图，与同担分享，一起疯", "立刻脑补情侣日常", "看见了，默默划走，他们幸福就好"], t: "ZCMF" },
+    { q: "你最看重CP的？", o: ["官方名分", "温柔氛围", "细节互动", "高甜刺激"], t: "ZCMF" },
+    { q: "有人拆CP你会？", o: ["理性维护", "默默无视", "细节打脸", "暴躁开怼"], t: "ZCMF" },
+    { q: "名分对你重要吗？", o: ["非常重要", "比较重要", "一般", "不重要"], t: "ZCMF" },
+    { q: "看到小动作你会？", o: ["理性分析", "脑补甜蜜", "观察细节", "当场尖叫"], t: "ZCMF" },
+    { q: "没糖时你会？", o: ["安静等待", "佛系守护", "自己脑补", "翻旧糖发疯"], t: "ZCMF" },
+    { q: "路人说“这对氛围好好”，你会？", o: ["点头认同，分享自己有的糖", "默默磕自己的，不参与讨论", "疯狂认同，疯狂开启安利模式", "看看就好"], t: "ZCMF" },
+    { q: "糖点不合理你会？", o: ["拒绝", "看看就好", "细究细节", "甜就行"], t: "ZCMF" },
+    { q: "你看同人吗？", o: ["基本不看", "温柔向", "细节向", "高甜向"], t: "ZCMF" },
+    { q: "你的磕糖状态？", o: ["理智冷静", "温柔佛系", "细节达人", "激情亢奋"], t: "ZCMF" },
+    { q: "久不互动你会？", o: ["理解", "守候", "考古细节", "疯狂找糖"], t: "ZCMF" },
+    { q: "你的磕糖态度？", o: ["坚守正统", "温柔陪伴", "细节为王", "快乐至上"], t: "ZCMF" },
+    { q: "能发现隐藏糖吗？", o: ["很少", "偶尔", "经常", "不关注"], t: "ZCMF" },
+    { q: "半夜看到爸妈新糖，你会？", o: ["存好，安心睡觉", "给同担分享，一起发疯", "脑补文", "狂喜，再看亿下"], t: "ZCMF" },
+    { q: "其中老爸或妈咪说了句温暖的话，你会？", o: ["感动，默默记下", "激动转发：好甜！", "看完整的文或视频，理解意思", "悄悄记下，当个糖点"], t: "ZCMF" },
+    { q: "你更像？", o: ["理性派", "温柔派", "侦探派", "尖叫派"], t: "ZCMF" },
+    { q: "对拆家你会？", o: ["理性反驳", "无视", "细节实锤", "直接回怼"], t: "ZCMF" },
+    { q: "理想CP状态？", o: ["名分明确", "温柔长久", "细节双向", "高甜不断"], t: "ZCMF" },
+    { q: "会花大量时间磕吗？", o: ["不会", "偶尔", "会，挖细节", "会，疯狂"], t: "ZCMF" },
+    { q: "你的定位是？", o: ["守护者", "陪伴者", "侦探", "尖叫粉"], t: "ZCMF" }
+  ];
+
+  const results = [
+    { t: "🏛️ 正统名分党", c: "Z型", i: "🐰", d: "名份大于天，理智长情，圈子定心丸。坚守正统，清醒克制，沉稳又靠谱。" },
+    { t: "🍬 甜甜脑补党", c: "C型", i: "🦊", d: "自带粉红泡泡，脑内剧场不打烊。温柔浪漫，氛围制造机。" },
+    { t: "🔍 显微镜名分党", c: "M型", i: "🐰🔍", d: "放大镜不离手，糖点侦探。细节全是糖，火眼金睛实锤党。" },
+    { t: "💥 暴躁尖叫党", c: "F型", i: "🎉🦊", d: "有糖就疯，活力炸弹。爱憎分明，护短又热烈。" },
+    { t: "🌸 佛系守护党", c: "ZC型", i: "🌿🐰🦊", d: "温柔不吵，默默守护。圈子清流，安静陪伴就好。" },
+    { t: "🎈 快乐摆烂党", c: "MF型", i: "🎀", d: "同框即糖，快乐天花板。不较真不纠结，开心最重要。" }
+  ];
+
+  let current = 0;
+  let s = { Z: 0, C: 0, M: 0, F: 0 };
+
+  function start() {
+    document.getElementById("page1").classList.add("hide");
+    document.getElementById("page2").classList.remove("hide");
+    show();
+  }
+
+  function show() {
+    const q = questions[current];
+    document.getElementById("qtext").innerText = `第${current+1}/20题：${q.q}`;
+    const optBox = document.getElementById("opts");
+    optBox.innerHTML = "";
+    q.o.forEach((text, i) => {
+      let d = document.createElement("div");
+      d.className = "opt";
+      d.innerText = text;
+      d.onclick = () => pick(i);
+      optBox.appendChild(d);
+    });
+    up();
+  }
+
+  function pick(i) {
+    if (current < 5) s.Z += i + 1;
+    else if (current < 10) s.C += i + 1;
+    else if (current < 15) s.M += i + 1;
+    else s.F += i + 1;
+    current++;
+    if (current >= questions.length) {
+      showResult();
+    } else {
+      show();
+    }
+  }
+
+  function up() {
+    const w = ((current + 1) / questions.length) * 100;
+    document.getElementById("bar").style.width = w + "%";
+  }
+
+  function showResult() {
+    document.getElementById("page2").classList.add("hide");
+    document.getElementById("page3").classList.remove("hide");
+    let max = Math.max(s.Z, s.C, s.M, s.F);
+    let rt;
+    if (max === s.Z) rt = results[0];
+    else if (max === s.C) rt = results[1];
+    else if (max === s.M) rt = results[2];
+    else if (max === s.F) rt = results[3];
+    else if (s.Z > s.M) rt = results[4];
+    else rt = results[5];
+
+    document.getElementById("ricon").innerText = rt.i;
+    document.getElementById("rtype").innerText = rt.t;
+    document.getElementById("rcode").innerText = rt.c;
+    document.getElementById("rdesc").innerText = rt.d;
+  }
+
+  function restart() {
+    current = 0;
+    s = { Z: 0, C: 0, M: 0, F: 0 };
+    document.getElementById("page3").classList.add("hide");
+    document.getElementById("page1").classList.remove("hide");
+  }
+</script>
+</body>
+</html>
